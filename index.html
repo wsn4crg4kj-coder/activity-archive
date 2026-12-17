@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1e8">
+<title>Activity Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f1e8;--card:#fffdf7;--ink:#202720;--muted:#687066;--line:#d9d8cd;--green:#315c47;--green2:#e1eadf;--orange:#c36b45;--shadow:0 14px 40px #27372a0c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 24px}.top{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font:600 18px "Playfair Display",serif;letter-spacing:-.3px}.top-right{display:flex;align-items:center;gap:10px}.status{font:11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.hero{padding:68px 0 42px;display:grid;grid-template-columns:1.3fr .7fr;gap:44px;align-items:end}.eyebrow{font:11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:2px;color:var(--green);margin-bottom:16px}.hero h1{font:600 clamp(42px,6vw,76px)/.98 "Playfair Display",serif;letter-spacing:-2px;margin:0;max-width:700px}.hero p{font-size:15px;line-height:1.75;color:var(--muted);max-width:470px;margin:18px 0 0}.hero-note{border-left:2px solid var(--green);padding:4px 0 4px 18px;color:var(--muted);font-size:13px;line-height:1.7}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 0 22px;border-top:1px solid var(--line)}.search{flex:1;min-width:210px}.input,.select,.textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#fffdf8;padding:12px 13px;color:var(--ink);outline:none}.input:focus,.select:focus,.textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #315c4714}.filter{max-width:190px}.btn{border:1px solid var(--line);background:var(--card);padding:11px 15px;border-radius:8px;font-weight:600;font-size:13px;color:var(--ink)}.btn:hover{border-color:var(--green)}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.subtle{background:transparent}.btn.danger{color:#a13e2b;border-color:#e6c7bd}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:80px}.activity{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#e9e6dc;max-height:260px;overflow:hidden}.photo-grid.one{grid-template-columns:1fr}.photo-grid.two{grid-template-columns:repeat(2,1fr)}.photo-grid img{width:100%;height:150px;object-fit:cover;display:block}.photo-grid.one img{height:245px}.photo-grid.two img{height:190px}.photo-grid img:nth-child(n+4){display:none}.photo-grid .more{position:relative}.photo-grid .more:after{content:attr(data-more);position:absolute;inset:0;display:grid;place-items:center;background:#15231dbb;color:white;font-size:22px;font-weight:600}.activity-body{padding:22px;display:flex;flex-direction:column;flex:1}.meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font:10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.tag{color:var(--green);background:var(--green2);padding:5px 8px;border-radius:4px}.activity h2{font:600 27px/1.13 "Playfair Display",serif;letter-spacing:-.4px;margin:16px 0 8px}.org{font-size:12px;color:var(--muted);margin-bottom:15px}.summary{font-size:13px;line-height:1.75;color:#4c554c;white-space:pre-wrap}.impact{margin-top:16px;padding:13px 14px;border-left:2px solid var(--orange);background:#f8f0e9;font-size:12px;line-height:1.65;white-space:pre-wrap}.card-bottom{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.date{font:10px "DM Mono",monospace;color:var(--muted)}.card-actions{display:flex;gap:7px}.mini{border:1px solid var(--line);border-radius:6px;background:transparent;padding:6px 9px;font-size:11px}.empty{grid-column:1/-1;text-align:center;padding:64px 20px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font:10px "DM Mono",monospace;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.overlay{position:fixed;inset:0;background:#15231d99;z-index:10;display:none;align-items:flex-start;justify-content:center;padding:24px;overflow:auto}.overlay.open{display:flex}.modal{width:min(760px,100%);background:var(--card);border-radius:14px;padding:26px;border:1px solid var(--line);margin:auto}.modal-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:20px}.modal h2{font:600 30px "Playfair Display",serif;margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field.full{grid-column:1/-1}.field label{font:10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.textarea{min-height:100px;resize:vertical}.small-help{font-size:11px;color:var(--muted);line-height:1.5}.modal-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}.photo-list{display:flex;gap:10px;flex-wrap:wrap}.photo-item{width:95px;position:relative}.photo-item img{width:95px;height:76px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}.photo-item button{position:absolute;right:-5px;top:-5px;border:0;border-radius:50%;width:23px;height:23px;background:#9f3d2c;color:#fff}.login-box{max-width:420px;margin:70px auto 100px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}.login-box h2{font:600 32px "Playfair Display",serif;margin:0 0 8px}.notice{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0 18px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 16px;border-radius:8px;font-size:12px;z-index:30;display:none;max-width:90%;box-shadow:var(--shadow)}.lightbox{position:fixed;inset:0;background:#101611ee;z-index:40;display:none;align-items:center;justify-content:center;padding:25px}.lightbox.open{display:flex}.lightbox img{max-width:94vw;max-height:88vh;object-fit:contain}.lightbox button{position:absolute;right:24px;top:20px;background:transparent;color:white;border:1px solid #ffffff66;border-radius:8px;padding:9px 13px}.hidden{display:none!important}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:48px 0 30px;gap:24px}.grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1.3px}.wrap{padding:0 16px}.photo-grid img{height:130px}.photo-grid.one img{height:210px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.modal{padding:20px}.top{align-items:flex-start}.status{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand">Activity Archive<span style="color:var(--orange)">.</span></div>
+  <div class="top-right"><span id="connectionStatus" class="status">Connecting…</span><button class="btn subtle" id="adminButton">Admin login ↗</button></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="eyebrow">Selected work · Experiences · Growth</div><h1>A record of what<br>I'm building.</h1><p>A living archive of projects, experiences, and the ideas behind them. Each entry documents the work, the outcome, and what I learned along the way.</p></div>
+    <div class="hero-note">Not just a list of activities.<br>A record of curiosity, initiative,<br>and work in progress.</div>
+  </section>
+  <section id="loginSection" class="login-box hidden">
+    <h2>Admin access</h2><p class="notice">Sign in to add, edit, or remove activities. Public visitors can only view published entries.</p>
+    <form id="loginForm" class="field">
+      <div class="field"><label for="email">Admin email</label><input class="input" id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn primary" type="submit">Sign in</button><button class="btn" type="button" id="cancelLogin">Cancel</button>
+    </form>
+  </section>
+  <section id="mainContent">
+    <div class="toolbar">
+      <input id="searchInput" class="input search" placeholder="Search activities, organizations, skills…">
+      <select id="categoryFilter" class="select filter"><option value="">All categories</option><option>Research</option><option>Leadership</option><option>Community</option><option>Work Experience</option><option>Project</option><option>Competition</option><option>Creative</option><option>Other</option></select>
+      <button id="addButton" class="btn primary hidden">＋ Add activity</button>
+    </div>
+    <div id="activityGrid" class="grid"><div class="empty">Loading activities…</div></div>
+  </section>
+</main>
+<footer class="wrap footer"><span>ACTIVITY ARCHIVE · PERSONAL PORTFOLIO</span><span>Built to document the process, not just the result.</span></footer>
+
+<div class="overlay" id="editorOverlay">
+  <div class="modal">
+    <div class="modal-head"><div><div class="eyebrow">Archive editor</div><h2 id="editorTitle">Add an activity</h2></div><button class="btn" id="closeEditor">Close</button></div>
+    <form id="activityForm">
+      <input type="hidden" id="activityId">
+      <div class="form-grid">
+        <div class="field full"><label for="title">Activity title *</label><input class="input" id="title" required maxlength="150" placeholder="e.g. User research project"></div>
+        <div class="field"><label for="category">Category *</label><select class="select" id="category" required><option>Research</option><option>Leadership</option><option>Community</option><option>Work Experience</option><option>Project</option><option>Competition</option><option>Creative</option><option>Other</option></select></div>
+        <div class="field"><label for="organization">Organization / context</label><input class="input" id="organization" maxlength="150" placeholder="Club, course, organization…"></div>
+        <div class="field"><label for="role">Your role</label><input class="input" id="role" maxlength="120" placeholder="Researcher, team lead…"></div>
+        <div class="field"><label for="hours">Hours (optional)</label><input class="input" id="hours" type="number" min="0" step="0.5" placeholder="e.g. 24"></div>
+        <div class="field"><label for="startDate">Start date</label><input class="input" id="startDate" type="date"></div>
+        <div class="field"><label for="endDate">End date</label><input class="input" id="endDate" type="date"></div>
+        <div class="field full"><label for="summary">What you did</label><textarea class="textarea" id="summary" maxlength="5000" placeholder="Describe the goal, your actions, tools, and process."></textarea></div>
+        <div class="field full"><label for="impact">Outcome / impact</label><textarea class="textarea" id="impact" maxlength="3000" placeholder="Results, deliverables, numbers, feedback, or what changed."></textarea></div>
+        <div class="field full"><label for="reflection">Reflection / learning</label><textarea class="textarea" id="reflection" maxlength="3000" placeholder="What did you learn? What would you improve next time?"></textarea></div>
+        <div class="field full"><label for="applicationText">Application-ready description (optional)</label><textarea class="textarea" id="applicationText" maxlength="2000" placeholder="A concise English description for an application or resume."></textarea></div>
+        <div class="field full"><label for="link">Evidence / project link</label><input class="input" id="link" type="url" placeholder="https://…"></div>
+        <div class="field full"><label for="photoFiles">Photos (multiple allowed)</label><input class="input" id="photoFiles" type="file" accept="image/*" multiple><div class="small-help">Images are uploaded to cloud storage and shown publicly with this activity. Only upload images you have permission to share; avoid private documents or other people's personal information.</div><div id="existingPhotos" class="photo-list"></div></div>
+      </div>
+      <div class="modal-actions"><button class="btn danger hidden" id="deleteButton" type="button">Delete activity</button><div style="display:flex;gap:8px;margin-left:auto"><button class="btn" id="cancelEditor" type="button">Cancel</button><button class="btn primary" id="saveButton" type="submit">Save and publish</button></div></div>
+      <p class="small-help">All saved activities are public. There is no draft/private mode in this version.</p>
+    </form>
+  </div>
+</div>
+<div class="lightbox" id="lightbox"><button id="closeLightbox">Close ✕</button><img id="lightboxImage" alt="Activity photo"></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+/* Paste your Supabase Project URL and publishable/anon key here. Never use a service_role key in a website. */
+const SUPABASE_URL = 'https://kumehucqqtwxftbidoia.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_96Djk8c7FPK9KvCc91b5iQ__bJZ5aLA';
+const BUCKET = 'activity-photos';
+
+const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
+const $ = (id) => document.getElementById(id);
+const state = { supabase:null, session:null, activities:[], editingPhotos:[], removePhotoUrls:[] };
+const toast = (msg) => { $('toast').textContent=msg; $('toast').style.display='block'; clearTimeout(window.__toastTimer); window.__toastTimer=setTimeout(()=>$('toast').style.display='none',3500); };
+const esc = (v='') => String(v ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = (d) => d ? new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}) : '';
+const dateRange = (a) => { const s=fmtDate(a.start_date), e=fmtDate(a.end_date); return s&&e?(s===e?s:`${s} — ${e}`):(s||e||'Activity'); };
+const photoUrl = (p) => typeof p === 'string' ? p : p?.url;
+function photoMarkup(photos) {
+  const valid=(photos||[]).map(photoUrl).filter(Boolean);
+  if(!valid.length)return '';
+  const cls=valid.length===1?'one':valid.length===2?'two':'';
+  return `<div class="photo-grid ${cls}">${valid.slice(0,3).map((url,i)=>`<img src="${esc(url)}" alt="Activity photo" loading="lazy" data-lightbox="${esc(url)}" ${i===2&&valid.length>3?`class="more" data-more="+${valid.length-3}"`:''}>`).join('')}</div>`;
+}
+function render() {
+  const q=$('searchInput').value.toLowerCase().trim(), cat=$('categoryFilter').value;
+  const list=state.activities.filter(a=>(!cat||a.category===cat)&&(!q||[a.title,a.organization,a.role,a.summary,a.impact,a.reflection,a.application_text,a.category].join(' ').toLowerCase().includes(q)));
+  $('activityGrid').innerHTML=list.length?list.map(a=>`
+    <article class="activity" data-id="${esc(a.id)}">
+      ${photoMarkup(a.photos)}
+      <div class="activity-body">
+        <div class="meta"><span class="tag">${esc(a.category||'Other')}</span>${a.hours?`<span>${esc(a.hours)} HOURS</span>`:''}</div>
+        <h2>${esc(a.title)}</h2>
+        ${a.organization||a.role?`<div class="org">${esc([a.role,a.organization].filter(Boolean).join(' · '))}</div>`:''}
+        ${a.summary?`<div class="summary">${esc(a.summary)}</div>`:''}
+        ${a.impact?`<div class="impact"><strong>OUTCOME / IMPACT</strong><br>${esc(a.impact)}</div>`:''}
+        ${a.reflection?`<div class="summary" style="margin-top:14px"><strong>REFLECTION</strong><br>${esc(a.reflection)}</div>`:''}
+        ${a.application_text?`<details style="margin-top:14px"><summary style="font-size:12px;cursor:pointer;color:var(--green)">Application-ready description</summary><p class="summary">${esc(a.application_text)}</p></details>`:''}
+        <div class="card-bottom"><span class="date">${esc(dateRange(a))}</span><div class="card-actions">${a.link?`<a class="mini" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">Evidence ↗</a>`:''}${state.session?`<button class="mini edit-one" data-edit="${esc(a.id)}">Edit</button>`:''}</div></div>
+      </div>
+    </article>`).join(''):`<div class="empty">${state.activities.length?'No activities match your search.':'No activities yet. Sign in as admin to add the first entry.'}</div>`;
+  $('addButton').classList.toggle('hidden',!state.session);
+  $('adminButton').textContent=state.session?'Sign out ↗':'Admin login ↗';
+  $('connectionStatus').textContent=state.session?'Admin session active':configured?'Cloud archive':'Setup required';
+  $('connectionStatus').style.color=configured?'var(--green)':'var(--orange)';
+}
+function showLogin(){if(!configured){toast('Set your Supabase URL and publishable key in index.html first.');return;}$('loginSection').classList.remove('hidden');$('loginSection').scrollIntoView({behavior:'smooth',block:'center'});}
+function hideLogin(){$('loginSection').classList.add('hidden');}
+function openEditor(a=null) {
+  if(!state.session){toast('Admin sign-in required.');return;}
+  $('activityForm').reset(); $('activityId').value=a?.id||''; state.editingPhotos=(a?.photos||[]).map(p=>typeof p==='string'?{url:p}:p); state.removePhotoUrls=[];
+  $('editorTitle').textContent=a?'Edit activity':'Add an activity';
+  $('deleteButton').classList.toggle('hidden',!a);
+  const fields={title:'title',category:'category',organization:'organization',role:'role',hours:'hours',start_date:'startDate',end_date:'endDate',summary:'summary',impact:'impact',reflection:'reflection',application_text:'applicationText',link:'link'};
+  for(const [key,id] of Object.entries(fields)) if(a?.[key]!==undefined && a?.[key]!==null) $(id).value=a[key];
+  $('existingPhotos').innerHTML='';
+  state.editingPhotos.forEach((p,i)=>{const wrap=document.createElement('div');wrap.className='photo-item';wrap.innerHTML=`<img src="${esc(p.url)}" alt="Attached photo"><button type="button" aria-label="Remove photo">×</button>`;wrap.querySelector('button').addEventListener('click',()=>{state.removePhotoUrls.push(p.url);state.editingPhotos.splice(i,1);renderExistingPhotos();});$('existingPhotos').appendChild(wrap);});
+  $('editorOverlay').classList.add('open');
+}
+function renderExistingPhotos(){ $('existingPhotos').innerHTML=''; state.editingPhotos.forEach((p,i)=>{const wrap=document.createElement('div');wrap.className='photo-item';wrap.innerHTML=`<img src="${esc(p.url)}" alt="Attached photo"><button type="button" aria-label="Remove photo">×</button>`;wrap.querySelector('button').addEventListener('click',()=>{state.removePhotoUrls.push(p.url);state.editingPhotos.splice(i,1);renderExistingPhotos();});$('existingPhotos').appendChild(wrap);}); }
+function closeEditor(){$('editorOverlay').classList.remove('open');}
+async function loadActivities(){
+  if(!configured){$('connectionStatus').textContent='Setup required';$('activityGrid').innerHTML='<div class="empty">Connect this site to Supabase to load and publish your activity archive. Follow <strong>SETUP.md</strong> in the downloaded project.</div>';return;}
+  const {data,error}=await state.supabase.from('activities').select('*').order('start_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});
+  if(error){$('activityGrid').innerHTML=`<div class="empty">Could not load activities: ${esc(error.message)}<br><br>Check the database table and access policies in SETUP.md.</div>`;return;}
+  state.activities=data||[];render();
+}
+async function uploadPhotos(activityId, files) {
+  const added=[];
+  for(const file of files){
+    if(!file.type.startsWith('image/'))continue;
+    if(file.size>8*1024*1024) throw new Error(`${file.name} is larger than 8 MB. Please resize it and try again.`);
+    const safeName=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'-').slice(-80)||'photo';
+    const path=`${state.session.user.id}/${activityId}/${crypto.randomUUID()}-${safeName}`;
+    const {error}=await state.supabase.storage.from(BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+    if(error)throw error;
+    const {data}=state.supabase.storage.from(BUCKET).getPublicUrl(path);
+    added.push({url:data.publicUrl,path, name:file.name});
+  }
+  return added;
+}
+async function saveActivity(e){
+  e.preventDefault(); if(!state.session)return;
+  const id=$('activityId').value||crypto.randomUUID();
+  $('saveButton').disabled=true;$('saveButton').textContent='Saving…';
+  try{
+    const files=Array.from($('photoFiles').files||[]);
+    const added=await uploadPhotos(id,files);
+    const record={
+      id, owner_id:state.session.user.id,
+      title:$('title').value.trim(),category:$('category').value,
+      organization:$('organization').value.trim()||null,role:$('role').value.trim()||null,
+      hours:$('hours').value?Number($('hours').value):null,
+      start_date:$('startDate').value||null,end_date:$('endDate').value||null,
+      summary:$('summary').value.trim()||null,impact:$('impact').value.trim()||null,
+      reflection:$('reflection').value.trim()||null,application_text:$('applicationText').value.trim()||null,
+      link:$('link').value.trim()||null,photos:[...state.editingPhotos,...added]
+    };
+    const {error}=await state.supabase.from('activities').upsert(record,{onConflict:'id'});
+    if(error)throw error;
+    // Removed images are omitted from the activity record. Old storage files can be cleaned up from Supabase Storage later.
+    closeEditor();await loadActivities();toast('Saved and published.');
+  }catch(err){toast('Could not save: '+(err.message||'Unknown error'));}
+  finally{$('saveButton').disabled=false;$('saveButton').textContent='Save and publish';}
+}
+async function deleteActivity(){
+  const id=$('activityId').value;if(!id||!confirm('Delete this activity? This cannot be undone.'))return;
+  const {error}=await state.supabase.from('activities').delete().eq('id',id);
+  if(error){toast('Could not delete: '+error.message);return;}
+  closeEditor();await loadActivities();toast('Activity deleted.');
+}
+async function init(){
+  $('searchInput').addEventListener('input',render);$('categoryFilter').addEventListener('change',render);
+  $('adminButton').addEventListener('click',async()=>{if(state.session){await state.supabase.auth.signOut();return;}showLogin();});
+  $('cancelLogin').addEventListener('click',hideLogin);
+  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await state.supabase.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){toast('Sign-in failed: '+error.message);}else{hideLogin();toast('Signed in.');}});
+  $('addButton').addEventListener('click',()=>openEditor());
+  $('closeEditor').addEventListener('click',closeEditor);$('cancelEditor').addEventListener('click',closeEditor);
+  $('activityForm').addEventListener('submit',saveActivity);$('deleteButton').addEventListener('click',deleteActivity);
+  $('closeLightbox').addEventListener('click',()=>$('lightbox').classList.remove('open'));
+  $('activityGrid').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]');if(edit){const a=state.activities.find(x=>x.id===edit.dataset.edit);if(a)openEditor(a);return;}const img=e.target.closest('[data-lightbox]');if(img){$('lightboxImage').src=img.dataset.lightbox;$('lightbox').classList.add('open');}});
+  $('photoFiles').addEventListener('change',()=>{const files=Array.from($('photoFiles').files||[]);if(files.length)toast(`${files.length} photo(s) selected. They will upload when you save.`);});
+  if(!configured){render();return;}
+  state.supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data:{session}}=await state.supabase.auth.getSession();state.session=session;
+  state.supabase.auth.onAuthStateChange((_event,session)=>{state.session=session;render();loadActivities();});
+  await loadActivities();
+}
+init();
+</script>
+</body>
+</html>
